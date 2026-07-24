@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>Login</h2>
+<form method="post" class="card card-body"><select name="role" class="form-select mb-2"><option value="user">User</option><option value="staff">Staff</option><option value="admin">Admin</option></select>
+<input name="email" type="email" class="form-control mb-2" placeholder="Email" required><input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+<button class="btn btn-primary">Login</button></form><p>Admin: admin@trek.com / admin123</p>{% endblock %}

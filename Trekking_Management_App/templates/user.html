@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>User Dashboard</h2>
+<form class="mb-3"><input name="q" class="form-control" placeholder="Search by trek name or location"></form>
+<h4>Available Treks</h4><table class="table table-bordered bg-white"><tr><th>Trek</th><th>Location</th><th>Difficulty</th><th>Slots</th><th>Status</th><th></th></tr>
+{% for t in treks %}<tr><td>{{t.name}}</td><td>{{t.location}}</td><td>{{t.difficulty}}</td><td>{{t.available_slots}}</td><td>{{t.status}}</td><td><a href="/book/{{t.id}}" class="btn btn-success btn-sm">Book</a></td></tr>{% endfor %}</table>
+<h4>My Booking History</h4><table class="table table-bordered bg-white">{% for b in bookings %}<tr><td>{{b.trek.name}}</td><td>{{b.booking_date.strftime('%Y-%m-%d')}}</td><td>{{b.status}}</td><td>{% if b.status=="Booked" %}<a href="/cancel/{{b.id}}" class="btn btn-danger btn-sm">Cancel</a>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

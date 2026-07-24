@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>Trek Staff Dashboard</h2><p>These are the treks assigned to you by the admin.</p>
+{% for t in treks %}<div class="card card-body"><h4>{{t.name}}</h4><p>{{t.location}} | {{t.difficulty}} | Slots: {{t.available_slots}}</p>
+<form method="post" action="/staff/trek/{{t.id}}/status"><select name="status" class="form-select mb-2"><option>Open</option><option>Started</option><option>Closed</option><option>Completed</option></select>
+<input name="available_slots" type="number" value="{{t.available_slots}}" class="form-control mb-2"><button class="btn btn-primary">Update Trek</button></form>
+<h6>Participants</h6><ul>{% for b in t.bookings if b.status=="Booked" %}<li>{{b.user.name}} - {{b.user.email}}</li>{% endfor %}</ul></div>{% else %}<p>No trek assigned yet.</p>{% endfor %}{% endblock %}
